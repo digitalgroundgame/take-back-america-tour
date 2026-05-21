@@ -1,26 +1,15 @@
-import Link from 'next/link';
-import { reader } from './reader';
-import './styles.css';
-
-export default async function Homepage() {
-  const posts = await reader.collections.posts.all();
-
+export default function Homepage() {
   return (
-    <div>
-      <h1>Keystatic ⚡️</h1>
-      <p>This homepage shows how to load a collection from the reader API.</p>
+    <section className="donate-section" aria-labelledby="donate-heading">
+      <p className="donate-section__eyebrow">Fuel the Tour</p>
+      <h1 id="donate-heading">Help Take Back America</h1>
       <p>
-        <a href="/keystatic">Click here to visit the Admin UI</a>, or the link
-        below to view a post in the collection.
+        Support the creators, next stops, and on-the-ground work bringing this
+        tour to communities across the country.
       </p>
-      <h2>Posts</h2>
-      <ul>
-        {posts.map(post => (
-          <li key={post.slug}>
-            <Link href={`/${post.slug}`}>{post.entry.title}</Link>
-          </li>
-        ))}
-      </ul>
-    </div>
+      <a className="button button--donate" href="/donate">
+        Donate Now
+      </a>
+    </section>
   );
 }
