@@ -26,9 +26,24 @@ This project is configured to use Keystatic GitHub mode against:
 digitalgroundgame/take-back-america-tour
 ```
 
-Create a local `.env` from `.env.example`, then visit `/keystatic` while the dev
-server is running. Keystatic will walk through creating and installing the
-GitHub App for the repository, then populate the required environment variables:
+For local first-run setup, do not create `.env` manually. Start the dev server:
+
+```sh
+pnpm dev
+```
+
+Then visit `/keystatic`. Because the GitHub App environment variables are
+missing in development, Keystatic will show its setup screen and offer
+`Create GitHub App`.
+
+Use the setup screen to:
+
+- leave the deployed app URL blank until the production URL exists,
+- enter `digitalgroundgame` as the GitHub organization,
+- create the GitHub App,
+- grant it access to `digitalgroundgame/take-back-america-tour`.
+
+After GitHub redirects back, Keystatic writes the generated values to `.env`:
 
 ```txt
 KEYSTATIC_GITHUB_CLIENT_ID
@@ -44,8 +59,8 @@ the GitHub-mode API route is compiled during `next build`.
 
 ## Docker Deployment
 
-Create `.env` from `.env.example`, fill in the Keystatic GitHub App values, then
-build and run with Compose:
+After the local Keystatic setup flow creates `.env`, use those same values for
+deployment. Build and run with Compose:
 
 ```sh
 docker compose up --build -d

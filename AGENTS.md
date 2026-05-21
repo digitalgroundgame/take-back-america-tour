@@ -48,7 +48,9 @@ When maintaining GitHub mode:
 - Keep `keystatic.config.ts` storage set to `kind: 'github'`.
 - Keep the repository explicitly set as `digitalgroundgame/take-back-america-tour` unless the GitHub repo moves.
 - Keep GitHub authentication values in environment variables, not committed files.
-- Expect these generated/required values for local and deployed builds:
+- For local first-run setup, leave `.env` absent and visit `/keystatic` in development so Keystatic can show the setup screen and offer `Create GitHub App`.
+- The setup flow writes generated values to `.env` after GitHub redirects back.
+- Expect these generated/required values for production/deployed builds:
   - `KEYSTATIC_GITHUB_CLIENT_ID`
   - `KEYSTATIC_GITHUB_CLIENT_SECRET`
   - `KEYSTATIC_SECRET`
