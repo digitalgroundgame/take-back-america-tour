@@ -18,7 +18,9 @@ body {
 }
 
 main {
-  padding: clamp(1.25rem, 4vw, 3rem) clamp(1rem, 4vw, 3rem)
+  --main-padding-block-start: clamp(1.25rem, 4vw, 3rem);
+  --main-padding-inline: clamp(1rem, 4vw, 3rem);
+  padding: var(--main-padding-block-start) var(--main-padding-inline)
     clamp(3rem, 8vw, 6rem);
   margin: auto;
   line-height: 1.75;
@@ -33,6 +35,21 @@ main {
   min-height: 8.5rem;
   padding: 0.35rem clamp(1rem, 4vw, 3rem);
   background: var(--site-black);
+}
+
+@media (max-width: 520px) {
+  .site-header {
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.55rem;
+    min-height: auto;
+    padding-block: 1rem 1.15rem;
+  }
+
+  .site-header__nav {
+    justify-content: center;
+    gap: 1rem;
+  }
 }
 
 .site-header__brand {
@@ -103,11 +120,35 @@ img {
   color: #000;
 }
 
+.home-page {
+  display: grid;
+  gap: clamp(2rem, 5vw, 4rem);
+}
+
+.home-hero {
+  width: 100vw;
+  margin-top: calc(-1 * var(--main-padding-block-start));
+  margin-right: calc(50% - 50vw);
+  margin-left: calc(50% - 50vw);
+}
+
+.home-hero img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.home-page__flag {
+  justify-self: center;
+  width: min(100%, 400px);
+  height: auto;
+}
+
 .donate-section {
   display: grid;
   justify-items: start;
   gap: 1rem;
-  padding: clamp(2rem, 6vw, 4rem) 0;
+  padding: 0 0 clamp(2rem, 6vw, 4rem);
 }
 
 .donate-section__eyebrow {
@@ -133,14 +174,14 @@ img {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 3.25rem;
-  padding: 0.85rem 1.35rem;
+  min-height: 3rem;
+  padding: 0.78rem 1.15rem 0.62rem;
   border: 2px solid var(--accent-red);
   background: var(--accent-red);
   color: #fff;
   font-family: var(--font-bebas-neue), sans-serif;
-  font-size: 1.75rem;
-  line-height: 1;
+  font-size: 1.55rem;
+  line-height: 0.9;
   text-decoration: none;
 }
 
