@@ -4,7 +4,8 @@ export const markdocConfig = fields.markdoc.createMarkdocConfig({});
 
 export default config({
   storage: {
-    kind: 'local',
+    kind: 'github',
+    repo: 'digitalgroundgame/take-back-america-tour',
   },
   collections: {
     posts: collection({

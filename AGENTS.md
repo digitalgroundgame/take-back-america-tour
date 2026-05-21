@@ -2,7 +2,7 @@
 
 ## Project Context
 
-This is a new Next.js App Router project using Keystatic for file-backed content management.
+This is a new Next.js App Router project using Keystatic for GitHub-backed content management.
 
 Primary stack:
 
@@ -41,14 +41,14 @@ There is no test script yet. If tests are added, document the command here and r
 
 ## Keystatic Direction
 
-This project should be set up for Keystatic GitHub mode, not local-only editing, once repository ownership and GitHub App details are known.
+This project is configured for Keystatic GitHub mode against `digitalgroundgame/take-back-america-tour`.
 
-When implementing GitHub mode:
+When maintaining GitHub mode:
 
-- Change `keystatic.config.ts` storage from `kind: 'local'` to `kind: 'github'`.
-- Set the repository explicitly as `owner/name` or `{ owner, name }`.
+- Keep `keystatic.config.ts` storage set to `kind: 'github'`.
+- Keep the repository explicitly set as `digitalgroundgame/take-back-america-tour` unless the GitHub repo moves.
 - Keep GitHub authentication values in environment variables, not committed files.
-- Expect these generated/required values for deployed environments:
+- Expect these generated/required values for local and deployed builds:
   - `KEYSTATIC_GITHUB_CLIENT_ID`
   - `KEYSTATIC_GITHUB_CLIENT_SECRET`
   - `KEYSTATIC_SECRET`
