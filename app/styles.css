@@ -94,6 +94,14 @@ img {
   max-width: 100%;
 }
 
+.keystatic-admin {
+  min-height: 100vh;
+  height: 100vh;
+  overflow: auto;
+  background: #fff;
+  color: #000;
+}
+
 .donate-section {
   display: grid;
   justify-items: start;
