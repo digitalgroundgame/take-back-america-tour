@@ -6,6 +6,30 @@ export default config({
     repo: 'digitalgroundgame/take-back-america-tour',
   },
   collections: {
+    creators: collection({
+      label: 'Creators',
+      slugField: 'name',
+      path: 'creators/*',
+      entryLayout: 'form',
+      columns: ['name'],
+      schema: {
+        photo: fields.image({
+          label: 'Photo',
+          directory: 'public/creators',
+          publicPath: '/creators/',
+          validation: { isRequired: true },
+        }),
+        name: fields.slug({ name: { label: 'Name' } }),
+        instagram: fields.url({ label: 'Instagram' }),
+        x: fields.url({ label: 'X' }),
+        tiktok: fields.url({ label: 'TikTok' }),
+        youtube: fields.url({ label: 'YouTube' }),
+        discord: fields.url({ label: 'Discord' }),
+        twitch: fields.url({ label: 'Twitch' }),
+        threads: fields.url({ label: 'Threads' }),
+        website: fields.url({ label: 'Website' }),
+      },
+    }),
     events: collection({
       label: 'Events',
       slugField: 'location',

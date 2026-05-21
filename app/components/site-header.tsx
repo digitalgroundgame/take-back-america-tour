@@ -2,7 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 
 const navItems = [
-  { href: '/creators', label: 'OUR CREATORS' },
+  { href: '/creators', label: 'CREATORS' },
   { href: '/events', label: 'EVENTS' },
 ];
 
