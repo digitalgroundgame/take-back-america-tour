@@ -50,6 +50,7 @@ KEYSTATIC_GITHUB_CLIENT_ID
 KEYSTATIC_GITHUB_CLIENT_SECRET
 KEYSTATIC_SECRET
 NEXT_PUBLIC_KEYSTATIC_GITHUB_APP_SLUG
+NEXT_PUBLIC_SITE_URL
 ```
 
 Only GitHub users with write access to the repository can use the admin UI.
@@ -69,5 +70,12 @@ docker compose up --build -d
 The app listens on port `3000` in the container. Set `PORT` in `.env` to change
 the host port used by Compose.
 
-Only `NEXT_PUBLIC_KEYSTATIC_GITHUB_APP_SLUG` is passed into the Docker build.
-The Keystatic client secret and signing secret are runtime environment variables.
+Set `NEXT_PUBLIC_SITE_URL` to the public production origin, for example:
+
+```txt
+NEXT_PUBLIC_SITE_URL=https://tba-beta.digitalgroundgame.org
+```
+
+`NEXT_PUBLIC_KEYSTATIC_GITHUB_APP_SLUG` and `NEXT_PUBLIC_SITE_URL` are passed
+into the Docker build. The Keystatic client secret and signing secret are
+runtime environment variables.
