@@ -9,7 +9,7 @@ Primary stack:
 - Next.js 15 with the App Router under `app/`
 - React 19
 - Keystatic via `@keystatic/core` and `@keystatic/next`
-- Markdoc content stored in `posts/*.mdoc`
+- Event content stored in `events/*.yaml`
 - pnpm lockfile present; use pnpm for package operations
 
 Keystatic docs to follow:
@@ -30,14 +30,17 @@ pnpm start
 
 There is no test script yet. If tests are added, document the command here and run the narrowest relevant checks before handing work back.
 
+Only run `pnpm build` for risky changes, such as route/layout changes, Keystatic schema or reader changes, dependency/config updates, or TypeScript-heavy refactors. For small copy, style-only, content-only, or constant-only edits, skip the build unless there is a specific reason to suspect breakage.
+
 ## Repository Layout
 
 - `keystatic.config.ts` defines the Keystatic schema and storage mode.
 - `app/api/keystatic/[...params]/route.ts` exposes Keystatic API routes.
 - `app/keystatic/` contains the Keystatic admin UI route.
 - `app/reader.ts` centralizes Keystatic Reader API access.
-- `app/page.tsx` and `app/[slug]/page.tsx` render content routes.
-- `posts/` contains Markdoc entries.
+- `app/(site)/` contains public site routes and layout.
+- `app/components/event-list.tsx` renders event cards.
+- `events/` contains YAML event entries.
 
 ## Keystatic Direction
 
@@ -92,7 +95,7 @@ previewUrl: '/preview/start?branch={branch}&to=/{slug}',
 - Keep reader/storage concerns in `app/reader.ts` or a clearly named helper if the logic grows.
 - Do not commit `.env` files or generated GitHub secrets.
 - Avoid broad refactors while the project structure is still small.
-- When changing preview or reader behavior, verify both `pnpm build` and a local `pnpm dev` admin/content flow when practical.
+- When changing preview, reader, schema, or routing behavior, verify both `pnpm build` and a local `pnpm dev` admin/content flow when practical.
 
 ## Handoff Notes
 

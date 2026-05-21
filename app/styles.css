@@ -18,7 +18,8 @@ body {
 }
 
 main {
-  padding: clamp(3rem, 8vw, 6rem) 1rem;
+  padding: clamp(1.25rem, 4vw, 3rem) clamp(1rem, 4vw, 3rem)
+    clamp(3rem, 8vw, 6rem);
   margin: auto;
   line-height: 1.75;
   font-size: 1.25rem;
@@ -180,9 +181,9 @@ img {
   display: grid;
   gap: 1.25rem;
   padding: clamp(1rem, 3vw, 1.5rem);
-  border: 1px solid color-mix(in srgb, var(--main-gray), transparent 68%);
   border-radius: 8px;
-  background: color-mix(in srgb, var(--main-gray), transparent 94%);
+  background: var(--main-gray);
+  color: var(--site-black);
 }
 
 .event-card__image {
@@ -200,6 +201,7 @@ img {
 
 .event-card h2 {
   margin: 0;
+  color: var(--site-black);
   font-size: clamp(2.5rem, 7vw, 4rem);
 }
 
@@ -223,7 +225,7 @@ img {
 
 .event-card__details dd {
   margin: 0;
-  color: var(--main-gray);
+  color: var(--site-black);
 }
 
 @media (max-width: 520px) {
@@ -234,5 +236,11 @@ img {
 
   .site-header__nav {
     justify-content: flex-start;
+  }
+}
+
+@media (min-width: 600px) {
+  .event-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
