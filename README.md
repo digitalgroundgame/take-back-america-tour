@@ -76,6 +76,9 @@ Set `NEXT_PUBLIC_SITE_URL` to the public production origin, for example:
 NEXT_PUBLIC_SITE_URL=https://tba-beta.digitalgroundgame.org
 ```
 
+On Coolify, the app also falls back to Coolify's predefined `COOLIFY_URL` runtime
+variable when `NEXT_PUBLIC_SITE_URL` is not set.
+
 `NEXT_PUBLIC_KEYSTATIC_GITHUB_APP_SLUG` and `NEXT_PUBLIC_SITE_URL` are passed
 into the Docker build. The Keystatic client secret and signing secret are
 runtime environment variables.

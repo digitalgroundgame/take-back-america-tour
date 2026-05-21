@@ -19,7 +19,7 @@ RUN pnpm install --frozen-lockfile
 FROM base AS builder
 
 ARG NEXT_PUBLIC_KEYSTATIC_GITHUB_APP_SLUG=build-placeholder
-ARG NEXT_PUBLIC_SITE_URL=http://localhost:3000
+ARG NEXT_PUBLIC_SITE_URL=
 
 ENV KEYSTATIC_GITHUB_CLIENT_ID=build-placeholder
 ENV KEYSTATIC_GITHUB_CLIENT_SECRET=build-placeholder

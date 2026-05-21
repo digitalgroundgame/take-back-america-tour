@@ -11,7 +11,8 @@ function getFirstHeaderValue(value: string | null) {
 
 function normalizeRequestUrl(request: Request) {
   const url = new URL(request.url);
-  const configuredSiteUrl = process.env.NEXT_PUBLIC_SITE_URL;
+  const configuredSiteUrl =
+    process.env.NEXT_PUBLIC_SITE_URL || process.env.COOLIFY_URL;
 
   if (configuredSiteUrl) {
     const siteUrl = new URL(configuredSiteUrl);
