@@ -18,7 +18,6 @@ body {
 }
 
 main {
-  max-width: 70ch;
   padding: clamp(3rem, 8vw, 6rem) 1rem;
   margin: auto;
   line-height: 1.75;
@@ -140,6 +139,83 @@ img {
 .button:focus-visible {
   background: var(--main-red);
   border-color: var(--main-red);
+}
+
+.events-page {
+  display: grid;
+  gap: clamp(2rem, 5vw, 3rem);
+}
+
+.events-page__eyebrow {
+  margin: 0;
+  color: var(--accent-red);
+  font-family: var(--font-bebas-neue), sans-serif;
+  font-size: clamp(1.5rem, 4vw, 2.25rem);
+  line-height: 1;
+}
+
+.events-page h1 {
+  margin: -1.25rem 0 0;
+  font-size: clamp(4rem, 14vw, 8rem);
+}
+
+.event-list {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.event-list__empty {
+  margin: 0;
+}
+
+.event-card {
+  display: grid;
+  gap: 1.25rem;
+  padding: clamp(1rem, 3vw, 1.5rem);
+  border: 1px solid color-mix(in srgb, var(--main-gray), transparent 68%);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--main-gray), transparent 94%);
+}
+
+.event-card__image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.event-card__content {
+  display: grid;
+  gap: 1rem;
+}
+
+.event-card h2 {
+  margin: 0;
+  font-size: clamp(2.5rem, 7vw, 4rem);
+}
+
+.event-card__details {
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+}
+
+.event-card__details div {
+  display: grid;
+  gap: 0.15rem;
+}
+
+.event-card__details dt {
+  color: var(--accent-red);
+  font-family: var(--font-bebas-neue), sans-serif;
+  font-size: 1.35rem;
+  line-height: 1;
+}
+
+.event-card__details dd {
+  margin: 0;
+  color: var(--main-gray);
 }
 
 @media (max-width: 520px) {
