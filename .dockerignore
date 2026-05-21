@@ -1,0 +1,13 @@
+.git
+.github
+.next
+node_modules
+out
+
+.env
+.env*.local
+
+*.log
+.DS_Store
+Dockerfile
+docker-compose.yaml

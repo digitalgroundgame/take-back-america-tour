@@ -41,3 +41,18 @@ Only GitHub users with write access to the repository can use the admin UI.
 
 Production builds also need the Keystatic environment variables present because
 the GitHub-mode API route is compiled during `next build`.
+
+## Docker Deployment
+
+Create `.env` from `.env.example`, fill in the Keystatic GitHub App values, then
+build and run with Compose:
+
+```sh
+docker compose up --build -d
+```
+
+The app listens on port `3000` in the container. Set `PORT` in `.env` to change
+the host port used by Compose.
+
+Only `NEXT_PUBLIC_KEYSTATIC_GITHUB_APP_SLUG` is passed into the Docker build.
+The Keystatic client secret and signing secret are runtime environment variables.
