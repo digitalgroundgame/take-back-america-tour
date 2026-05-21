@@ -5,6 +5,7 @@ Next.js App Router site with Keystatic content editing.
 ## Setup
 
 ```sh
+nvm use
 pnpm install
 ```
 
