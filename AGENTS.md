@@ -1,0 +1,97 @@
+# AGENTS.md
+
+## Project Context
+
+This is a new Next.js App Router project using Keystatic for file-backed content management.
+
+Primary stack:
+
+- Next.js 15 with the App Router under `app/`
+- React 19
+- Keystatic via `@keystatic/core` and `@keystatic/next`
+- Markdoc content stored in `posts/*.mdoc`
+- pnpm lockfile present; use pnpm for package operations
+
+Keystatic docs to follow:
+
+- Introduction: https://keystatic.com/docs/introduction
+- GitHub mode: https://keystatic.com/docs/github-mode
+- Next.js real-time previews with draft mode: https://keystatic.com/docs/recipes/real-time-previews
+
+## Commands
+
+Use these commands from the repository root:
+
+```sh
+pnpm dev
+pnpm build
+pnpm start
+```
+
+There is no test script yet. If tests are added, document the command here and run the narrowest relevant checks before handing work back.
+
+## Repository Layout
+
+- `keystatic.config.ts` defines the Keystatic schema and storage mode.
+- `app/api/keystatic/[...params]/route.ts` exposes Keystatic API routes.
+- `app/keystatic/` contains the Keystatic admin UI route.
+- `app/reader.ts` centralizes Keystatic Reader API access.
+- `app/page.tsx` and `app/[slug]/page.tsx` render content routes.
+- `posts/` contains Markdoc entries.
+
+## Keystatic Direction
+
+This project should be set up for Keystatic GitHub mode, not local-only editing, once repository ownership and GitHub App details are known.
+
+When implementing GitHub mode:
+
+- Change `keystatic.config.ts` storage from `kind: 'local'` to `kind: 'github'`.
+- Set the repository explicitly as `owner/name` or `{ owner, name }`.
+- Keep GitHub authentication values in environment variables, not committed files.
+- Expect these generated/required values for deployed environments:
+  - `KEYSTATIC_GITHUB_CLIENT_ID`
+  - `KEYSTATIC_GITHUB_CLIENT_SECRET`
+  - `KEYSTATIC_SECRET`
+  - `NEXT_PUBLIC_KEYSTATIC_GITHUB_APP_SLUG`
+- Only collaborators with write access to the GitHub repository should be able to use the admin UI.
+
+## Draft Mode Previews
+
+Real-time previews should use Next.js draft mode and Keystatic preview URLs.
+
+Expected implementation shape:
+
+- Add a route like `app/preview/start/route.ts` that:
+  - reads `branch` and `to` query params,
+  - enables `draftMode()`,
+  - stores the selected Keystatic branch in a cookie such as `ks-branch`,
+  - redirects to the requested frontend page.
+- Add a route like `app/preview/end/route.ts` that:
+  - validates same-origin POST requests,
+  - disables `draftMode()`,
+  - clears the Keystatic branch cookie,
+  - redirects back to the referring page.
+- Add `previewUrl` entries to Keystatic collections/singletons, for example:
+
+```ts
+previewUrl: '/preview/start?branch={branch}&to=/{slug}',
+```
+
+- Update `app/reader.ts` so reads are draft-aware:
+  - use the local `createReader(process.cwd(), keystaticConfig)` path for normal published/static reads,
+  - use `createGitHubReader` with the selected branch when draft mode is enabled,
+  - read the GitHub token from the Keystatic GitHub access token cookie when available.
+- After making the reader a factory function, update call sites to call `reader()` before accessing collections.
+
+## Coding Guidelines
+
+- Prefer the existing App Router and server component patterns already in `app/`.
+- Keep content schema changes in `keystatic.config.ts`.
+- Keep reader/storage concerns in `app/reader.ts` or a clearly named helper if the logic grows.
+- Do not commit `.env` files or generated GitHub secrets.
+- Avoid broad refactors while the project structure is still small.
+- When changing preview or reader behavior, verify both `pnpm build` and a local `pnpm dev` admin/content flow when practical.
+
+## Handoff Notes
+
+If repository details are still unknown, leave placeholders obvious and document what must be replaced. Do not invent the GitHub owner/name, app slug, callback URL, or secret values.

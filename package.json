@@ -1,0 +1,21 @@
+{
+  "name": "tba-tour",
+  "version": "0.0.1",
+  "dependencies": {
+    "@markdoc/markdoc": "^0.4.0",
+    "next": "~15.1.10",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "@keystatic/core": "^0.5.50",
+    "@keystatic/next": "^5.0.4"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.8",
+    "typescript": "^5.5.3"
+  },
+  "scripts": {
+    "build": "next build",
+    "dev": "next dev",
+    "start": "next start"
+  }
+}
