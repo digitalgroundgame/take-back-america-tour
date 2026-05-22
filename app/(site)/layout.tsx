@@ -5,7 +5,7 @@ export default function SiteLayout({ children }: { children: ReactNode }) {
   return (
     <>
       <SiteHeader />
-      <main>{children}</main>
+      <main className="site-main">{children}</main>
     </>
   );
 }

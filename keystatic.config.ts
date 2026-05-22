@@ -5,6 +5,14 @@ export default config({
     kind: 'github',
     repo: 'digitalgroundgame/take-back-america-tour',
   },
+  ui: {
+    brand: {
+      name: 'Take Back America Tour',
+    },
+    navigation: {
+      Content: ['creators', 'events'],
+    },
+  },
   collections: {
     creators: collection({
       label: 'Creators',

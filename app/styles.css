@@ -17,7 +17,7 @@ body {
   color: var(--main-gray);
 }
 
-main {
+.site-main {
   --main-padding-block-start: clamp(1.25rem, 4vw, 3rem);
   --main-padding-inline: clamp(1rem, 4vw, 3rem);
   padding: var(--main-padding-block-start) var(--main-padding-inline)
@@ -86,12 +86,7 @@ main {
   color: var(--accent-red);
 }
 
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
+.site-main :where(h1, h2, h3, h4, h5, h6) {
   font-family: var(--font-bebas-neue), sans-serif;
   font-weight: 400;
   letter-spacing: 0;
@@ -100,14 +95,12 @@ h6 {
   line-height: 0.95;
 }
 
-p,
-ul,
-ol {
+.site-main :where(p, ul, ol) {
   margin-bottom: 1rem;
   color: var(--main-gray);
 }
 
-img {
+.site-main img {
   height: auto;
   max-width: 100%;
 }
@@ -116,8 +109,6 @@ img {
   min-height: 100vh;
   height: 100vh;
   overflow: auto;
-  background: #fff;
-  color: #000;
 }
 
 .home-page {
