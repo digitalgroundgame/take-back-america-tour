@@ -15,7 +15,7 @@ pnpm install
 pnpm dev
 ```
 
-Admin UI: [http://127.0.0.1:3000/keystatic](http://127.0.0.1:3000/keystatic)
+Admin UI: [http://127.0.0.1:3000/admin](http://127.0.0.1:3000/admin)
 
 Homepage: [http://localhost:3000](http://localhost:3000)
 
@@ -33,7 +33,7 @@ For local first-run setup, do not create `.env` manually. Start the dev server:
 pnpm dev
 ```
 
-Then visit `/keystatic`. Because the GitHub App environment variables are
+Then visit `/admin`. Because the GitHub App environment variables are
 missing in development, Keystatic will show its setup screen and offer
 `Create GitHub App`.
 
