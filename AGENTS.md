@@ -36,7 +36,7 @@ Only run `pnpm build` for risky changes, such as route/layout changes, Keystatic
 
 - `keystatic.config.ts` defines the Keystatic schema and storage mode.
 - `app/api/keystatic/[...params]/route.ts` exposes Keystatic API routes.
-- `app/admin/` contains the Keystatic admin UI route.
+- `app/keystatic/` contains the Keystatic admin UI route.
 - `app/reader.ts` centralizes Keystatic Reader API access.
 - `app/(site)/` contains public site routes and layout.
 - `app/components/event-list.tsx` renders event cards.
@@ -51,7 +51,7 @@ When maintaining GitHub mode:
 - Keep `keystatic.config.ts` storage set to `kind: 'github'`.
 - Keep the repository explicitly set as `digitalgroundgame/take-back-america-tour` unless the GitHub repo moves.
 - Keep GitHub authentication values in environment variables, not committed files.
-- For local first-run setup, leave `.env` absent and visit `/admin` in development so Keystatic can show the setup screen and offer `Create GitHub App`.
+- For local first-run setup, leave `.env` absent and visit `/keystatic` in development so Keystatic can show the setup screen and offer `Create GitHub App`.
 - The setup flow writes generated values to `.env` after GitHub redirects back.
 - Expect these generated/required values for production/deployed builds:
   - `KEYSTATIC_GITHUB_CLIENT_ID`
