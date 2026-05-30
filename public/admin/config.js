@@ -6,6 +6,7 @@ const backend = isProduction
       name: "github",
       repo: "digitalgroundgame/take-back-america-tour",
       branch: "main",
+      scope: "public_repo,user",
     }
   : {
       name: "proxy",

@@ -2,19 +2,17 @@ services:
   web:
     build:
       context: .
-      args:
-        NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:-}
     image: take-back-america-tour:latest
     ports:
-      - "${PORT:-4000}:4000"
+      - "4000:4000"
     environment:
+      DECAP_CMS_GITHUB_CLIENT_ID: ${DECAP_CMS_GITHUB_CLIENT_ID:?Set DECAP_CMS_GITHUB_CLIENT_ID}
+      DECAP_CMS_GITHUB_CLIENT_SECRET: ${DECAP_CMS_GITHUB_CLIENT_SECRET:?Set DECAP_CMS_GITHUB_CLIENT_SECRET}
+      DECAP_GITHUB_SCOPE: ${DECAP_GITHUB_SCOPE:-public_repo,user}
       NODE_ENV: production
-      PORT: 4000
+      NEXT_TELEMETRY_DISABLED: "1"
+      PORT: "4000"
       HOSTNAME: 0.0.0.0
-      DECAP_CMS_GITHUB_CLIENT_ID: ${DECAP_CMS_GITHUB_CLIENT_ID:-}
-      DECAP_CMS_GITHUB_CLIENT_SECRET: ${DECAP_CMS_GITHUB_CLIENT_SECRET:-}
-      NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:-}
-      COOLIFY_URL: ${COOLIFY_URL:-}
     healthcheck:
       test: ["CMD-SHELL", "wget --spider -q http://127.0.0.1:4000/ || exit 1"]
       interval: 30s
