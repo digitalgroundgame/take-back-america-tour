@@ -1,5 +1,5 @@
 import { CreatorList } from '../../components/creator-list';
-import { reader } from '../../reader';
+import { reader } from '../../lib/reader';
 
 export default async function CreatorsPage() {
   const creators = (await reader.collections.creators.all()).filter(
