@@ -2,11 +2,13 @@ const isLocal =
   window.location.hostname === "localhost" ||
   window.location.hostname === "127.0.0.1" ||
   window.location.hostname === "::1";
+const localProxyHost =
+  window.location.hostname === "::1" ? "[::1]" : window.location.hostname;
 
 const backend = isLocal
   ? {
       name: "proxy",
-      proxy_url: "http://localhost:8081/api/v1",
+      proxy_url: `http://${localProxyHost}:8081/api/v1`,
     }
   : {
       name: "github",
@@ -67,7 +69,6 @@ const collections = [
 window.CMS.init({
   config: {
     backend,
-    local_backend: isLocal,
     media_folder: "public/uploads",
     public_folder: "/uploads",
     collections,
