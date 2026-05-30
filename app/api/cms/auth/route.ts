@@ -36,10 +36,11 @@ function popupError(message: string, status = 400) {
 }
 
 export function GET(request: NextRequest) {
-  const clientId = process.env.GITHUB_CLIENT_ID;
+  const clientId =
+    process.env.DECAP_CMS_GITHUB_CLIENT_ID ?? process.env.GITHUB_CLIENT_ID;
 
   if (!clientId) {
-    return popupError("Missing GITHUB_CLIENT_ID.", 500);
+    return popupError("Missing DECAP_CMS_GITHUB_CLIENT_ID.", 500);
   }
 
   const provider = request.nextUrl.searchParams.get("provider") ?? "github";

@@ -35,8 +35,10 @@ function popupMessage(type: "success" | "error", payload: unknown, status = 200)
 }
 
 export async function GET(request: NextRequest) {
-  const clientId = process.env.GITHUB_CLIENT_ID;
-  const clientSecret = process.env.GITHUB_CLIENT_SECRET;
+  const clientId =
+    process.env.DECAP_CMS_GITHUB_CLIENT_ID ?? process.env.GITHUB_CLIENT_ID;
+  const clientSecret =
+    process.env.DECAP_CMS_GITHUB_CLIENT_SECRET ?? process.env.GITHUB_CLIENT_SECRET;
   const code = request.nextUrl.searchParams.get("code");
   const error = request.nextUrl.searchParams.get("error");
   const errorDescription = request.nextUrl.searchParams.get("error_description");
@@ -52,7 +54,10 @@ export async function GET(request: NextRequest) {
   if (!clientId || !clientSecret) {
     return popupMessage(
       "error",
-      { message: "Missing GITHUB_CLIENT_ID or GITHUB_CLIENT_SECRET." },
+      {
+        message:
+          "Missing DECAP_CMS_GITHUB_CLIENT_ID or DECAP_CMS_GITHUB_CLIENT_SECRET.",
+      },
       500,
     );
   }

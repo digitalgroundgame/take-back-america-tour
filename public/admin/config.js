@@ -1,17 +1,19 @@
-const productionHosts = ["takebackamericatour.com", "www.takebackamericatour.com"];
-const isProduction = productionHosts.includes(window.location.hostname);
+const isLocal =
+  window.location.hostname === "localhost" ||
+  window.location.hostname === "127.0.0.1" ||
+  window.location.hostname === "::1";
 
-const backend = isProduction
+const backend = isLocal
   ? {
+      name: "proxy",
+      proxy_url: "http://localhost:8081/api/v1",
+    }
+  : {
       name: "github",
       repo: "digitalgroundgame/take-back-america-tour",
       branch: "main",
       base_url: window.location.origin,
       auth_endpoint: "api/cms/auth",
-    }
-  : {
-      name: "proxy",
-      proxy_url: "http://localhost:8081/api/v1",
     };
 
 const collections = [
@@ -65,7 +67,7 @@ const collections = [
 window.CMS.init({
   config: {
     backend,
-    local_backend: !isProduction,
+    local_backend: isLocal,
     media_folder: "public/uploads",
     public_folder: "/uploads",
     collections,
