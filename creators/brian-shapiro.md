@@ -8,7 +8,7 @@ youtube: https://youtube.com/@PTLRadioShow
 discord:
 twitch:
 threads:
-biography: I believe the maga movement is the biggest threat to democracy. Working with all these wonderful creators gives us the ability with our platforms to continue to fight for America.
+biography: I believe the MAGA movement is the biggest threat to democracy. Working with all these wonderful creators gives us the ability to use our platforms to continue to fight for America.
 visible: true
 website: https://pushingthelimits.live
 ---
