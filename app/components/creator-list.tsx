@@ -41,27 +41,27 @@ export function CreatorList({ creators }: CreatorListProps) {
     <div className="creator-list">
       {creators.map(({ slug, entry }) => (
         <article className="creator-card" key={slug}>
-          <Image
-            className="creator-card__photo"
-            src={entry.photo}
-            alt=""
-            width={640}
-            height={640}
-          />
-          <div className="creator-card__content">
-            <h2>{entry.name}</h2>
-            {entry.biography && <p className="creator-card__bio">{entry.biography}</p>}
-            <ul className="creator-card__links" aria-label={`${entry.name} links`}>
-              {creatorLinks.map(([key, label]) =>
-                entry[key] ? (
-                  <li key={key}>
-                    <a href={entry[key]}>{label}</a>
-                  </li>
-                ) : null
-              )}
-            </ul>
-          </div>
-        </article>
+           <Image
+             className="creator-card__photo"
+             src={entry.photo}
+             alt=""
+             width={640}
+             height={640}
+           />
+           <div className="creator-card__content">
+             <h2>{entry.name}</h2>
+             <ul className="creator-card__links" aria-label={`${entry.name} links`}>
+               {creatorLinks.map(([key, label]) =>
+                 entry[key] ? (
+                   <li key={key}>
+                     <a href={entry[key]}>{label}</a>
+                   </li>
+                 ) : null
+               )}
+             </ul>
+             {entry.biography && <p className="creator-card__bio">{entry.biography}</p>}
+           </div>
+         </article>
       ))}
     </div>
   );
