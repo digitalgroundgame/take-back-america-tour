@@ -2,7 +2,9 @@ import { CreatorList } from '../../components/creator-list';
 import { reader } from '../../reader';
 
 export default async function CreatorsPage() {
-  const creators = await reader.collections.creators.all();
+  const creators = (await reader.collections.creators.all()).filter(
+    (c) => c.entry.visible !== false,
+  );
 
   creators.sort((a, b) => a.entry.name.localeCompare(b.entry.name));
 

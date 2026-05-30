@@ -1,10 +1,13 @@
 import { config, collection, fields } from '@keystatic/core';
 
 export default config({
-  storage: {
-    kind: 'github',
-    repo: 'digitalgroundgame/take-back-america-tour',
-  },
+  storage:
+    process.env.NODE_ENV === 'production'
+      ? {
+          kind: 'github',
+          repo: 'digitalgroundgame/take-back-america-tour',
+        }
+      : { kind: 'local' },
   ui: {
     brand: {
       name: 'Take Back America Tour',
@@ -25,7 +28,6 @@ export default config({
           label: 'Photo',
           directory: 'public/creators',
           publicPath: '/creators/',
-          validation: { isRequired: true },
         }),
         name: fields.slug({ name: { label: 'Name' } }),
         instagram: fields.url({ label: 'Instagram' }),
@@ -35,6 +37,14 @@ export default config({
         discord: fields.url({ label: 'Discord' }),
         twitch: fields.url({ label: 'Twitch' }),
         threads: fields.url({ label: 'Threads' }),
+        biography: fields.text({
+          label: 'Biography',
+          multiline: true,
+        }),
+        visible: fields.checkbox({
+          label: 'Visible',
+          defaultValue: true,
+        }),
         website: fields.url({ label: 'Website' }),
       },
     }),

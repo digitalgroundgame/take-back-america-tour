@@ -5,6 +5,7 @@ type Creator = {
   entry: {
     photo: string;
     name: string;
+    biography: string | null;
     instagram: string | null;
     x: string | null;
     tiktok: string | null;
@@ -49,6 +50,7 @@ export function CreatorList({ creators }: CreatorListProps) {
           />
           <div className="creator-card__content">
             <h2>{entry.name}</h2>
+            {entry.biography && <p className="creator-card__bio">{entry.biography}</p>}
             <ul className="creator-card__links" aria-label={`${entry.name} links`}>
               {creatorLinks.map(([key, label]) =>
                 entry[key] ? (
