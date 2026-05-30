@@ -15,9 +15,9 @@ pnpm install
 pnpm dev
 ```
 
-Admin UI: [http://127.0.0.1:3000/keystatic](http://127.0.0.1:3000/keystatic)
+Admin UI: [http://127.0.0.1:4000/keystatic](http://127.0.0.1:4000/keystatic)
 
-Homepage: [http://localhost:3000](http://localhost:3000)
+Homepage: [http://localhost:4000](http://localhost:4000)
 
 ## Keystatic GitHub Mode
 
@@ -68,7 +68,7 @@ deployment. Build and run with Compose:
 docker compose up --build -d
 ```
 
-The app listens on port `3000` in the container. Set `PORT` in `.env` to change
+The app listens on port `4000` in the container. Set `PORT` in `.env` to change
 the host port used by Compose.
 
 Set `NEXT_PUBLIC_SITE_URL` to the public production origin, for example:

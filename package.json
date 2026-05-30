@@ -18,7 +18,7 @@
   },
   "scripts": {
     "build": "next build",
-    "dev": "next dev -H 127.0.0.1 -p 3000",
+    "dev": "next dev -H 127.0.0.1 -p 4000",
     "start": "next start"
   }
 }
