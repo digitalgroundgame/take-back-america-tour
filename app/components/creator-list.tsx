@@ -6,6 +6,7 @@ type Creator = {
     photo: string;
     name: string;
     biography: string | null;
+    visible: boolean;
     instagram: string | null;
     x: string | null;
     tiktok: string | null;
