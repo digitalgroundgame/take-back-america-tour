@@ -28,7 +28,6 @@ export default config({
           label: 'Photo',
           directory: 'public/creators',
           publicPath: '/creators/',
-          validation: { isRequired: true },
         }),
         name: fields.slug({ name: { label: 'Name' } }),
         instagram: fields.url({ label: 'Instagram' }),

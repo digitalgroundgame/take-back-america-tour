@@ -3,7 +3,7 @@ import Image from 'next/image';
 type Creator = {
   slug: string;
   entry: {
-    photo: string;
+    photo: string | null;
     name: string;
     biography: string | null;
     visible: boolean;
@@ -42,13 +42,17 @@ export function CreatorList({ creators }: CreatorListProps) {
     <div className="creator-list">
       {creators.map(({ slug, entry }) => (
         <article className="creator-card" key={slug}>
-           <Image
-             className="creator-card__photo"
-             src={entry.photo}
-             alt=""
-             width={640}
-             height={640}
-           />
+           {entry.photo ? (
+             <Image
+               className="creator-card__photo"
+               src={entry.photo}
+               alt=""
+               width={640}
+               height={640}
+             />
+           ) : (
+             <div className="creator-card__photo creator-card__photo--missing" />
+           )}
            <div className="creator-card__content">
              <h2>{entry.name}</h2>
              <ul className="creator-card__links" aria-label={`${entry.name} links`}>
