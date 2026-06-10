@@ -1,5 +1,10 @@
+import type { Metadata } from 'next';
 import { CreatorList } from '../../components/creator-list';
 import { reader } from '../../lib/reader';
+
+export const metadata: Metadata = {
+  title: 'Creators',
+};
 
 export default async function CreatorsPage() {
   const creators = (await reader.collections.creators.all()).filter(

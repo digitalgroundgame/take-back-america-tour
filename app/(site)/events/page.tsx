@@ -1,5 +1,10 @@
+import type { Metadata } from 'next';
 import { EventList } from '../../components/event-list';
 import { reader } from '../../lib/reader';
+
+export const metadata: Metadata = {
+  title: 'Events',
+};
 
 export default async function EventsPage() {
   const events = await reader.collections.events.all();
