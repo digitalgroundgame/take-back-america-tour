@@ -17,11 +17,14 @@
     "@types/js-yaml": "^4.0.9",
     "@types/node": "25.9.1",
     "@types/react": "^19.0.8",
+    "concurrently": "^10.0.3",
+    "decap-server": "^3.9.0",
     "typescript": "^5.5.3"
   },
   "scripts": {
     "build": "next build",
     "dev": "next dev -H 127.0.0.1 -p 4000",
+    "dev:all": "concurrently -n next,decap -c blue,magenta \"pnpm dev\" \"decap-server\"",
     "start": "next start"
   }
 }

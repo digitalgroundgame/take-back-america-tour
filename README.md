@@ -12,12 +12,20 @@ pnpm install
 ## Development
 
 ```sh
-pnpm dev
+pnpm dev:all
 ```
 
 Admin UI: [http://127.0.0.1:4000/admin](http://127.0.0.1:4000/admin)
 
 Homepage: [http://localhost:4000](http://localhost:4000)
+
+`pnpm dev:all` starts both the Next.js dev server and the Decap CMS local proxy
+server. To run them separately:
+
+```sh
+pnpm dev
+pnpm exec decap-server
+```
 
 ## Decap CMS GitHub Auth
 
@@ -27,17 +35,8 @@ This project is configured to use Decap CMS with the GitHub backend against:
 digitalgroundgame/take-back-america-tour
 ```
 
-Local development uses Decap's local proxy backend. In a separate terminal, run:
-
-```sh
-npx decap-server
-```
-
-Then start the app and visit `/admin`:
-
-```sh
-pnpm dev
-```
+Local development uses Decap's local proxy backend. Start both local servers
+with `pnpm dev:all`, then visit `/admin`.
 
 Production uses GitHub OAuth. Create a GitHub OAuth App with this callback URL:
 
