@@ -24,8 +24,21 @@ server. To run them separately:
 
 ```sh
 pnpm dev
-pnpm exec decap-server
+pnpm cms
 ```
+
+To serve the development app from another hostname on your network, set
+`DEV_HOSTNAME` before starting the app:
+
+```sh
+DEV_HOSTNAME=your-dev-host.example pnpm dev:all
+```
+
+When using `/admin` from a network hostname, keep `pnpm dev:all` running so the
+Decap local backend proxy is available on the same hostname at port `8081`.
+The `DEV_HOSTNAME` value also configures the proxy CORS origin as
+`http://your-dev-host.example:4000`. Stop any existing dev servers before
+changing `DEV_HOSTNAME` so the Decap proxy restarts with the new CORS origin.
 
 ## Decap CMS GitHub Auth
 
@@ -66,5 +79,5 @@ The app listens on port `4000` in the container. Set `PORT` in `.env` to change
 the host port used by Compose.
 
 Set `DECAP_CMS_GITHUB_CLIENT_ID` and `DECAP_CMS_GITHUB_CLIENT_SECRET` in the
-runtime environment. The admin UI uses the local proxy only on `localhost`,
-`127.0.0.1`, or `::1`; all deployed hosts use GitHub OAuth.
+runtime environment. The admin UI uses GitHub OAuth on configured production
+hosts and the local proxy on other development hostnames.

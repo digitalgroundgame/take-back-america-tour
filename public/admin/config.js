@@ -1,21 +1,24 @@
-const isLocal =
-  window.location.hostname === "localhost" ||
-  window.location.hostname === "127.0.0.1" ||
-  window.location.hostname === "::1";
+const productionHosts = [
+  "takebackamericatour.com",
+  "www.takebackamericatour.com",
+  "tba-beta.digitalgroundgame.org",
+];
+const isProduction = productionHosts.includes(window.location.hostname);
 const localProxyHost =
   window.location.hostname === "::1" ? "[::1]" : window.location.hostname;
+const localProxyUrl = `${window.location.protocol}//${localProxyHost}:8081/api/v1`;
 
-const backend = isLocal
+const backend = isProduction
   ? {
-      name: "proxy",
-      proxy_url: `http://${localProxyHost}:8081/api/v1`,
-    }
-  : {
       name: "github",
       repo: "digitalgroundgame/take-back-america-tour",
       branch: "main",
       base_url: window.location.origin,
       auth_endpoint: "api/cms/auth",
+    }
+  : {
+      name: "proxy",
+      proxy_url: localProxyUrl,
     };
 
 const collections = [
