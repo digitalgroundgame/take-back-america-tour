@@ -26,7 +26,7 @@
     "typescript": "^5.5.3"
   },
   "scripts": {
-    "build": "next build",
+    "build": "next build --webpack",
     "dev": "next dev --hostname ${DEV_HOSTNAME:-0.0.0.0} -p 4000",
     "cms": "ORIGIN=http://${DEV_HOSTNAME:-localhost}:4000 BIND_HOST=0.0.0.0 decap-server",
     "dev:all": "concurrently -n next,decap -c blue,magenta \"pnpm dev\" \"pnpm cms\"",

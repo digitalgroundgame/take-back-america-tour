@@ -3,7 +3,12 @@ import path from 'path';
 import matter from 'gray-matter';
 import yaml from 'js-yaml';
 
-const PROJECT_ROOT = process.cwd();
+const CONTENT_ROOTS = {
+  creators: path.join(process.cwd(), 'creators'),
+  events: path.join(process.cwd(), 'events'),
+};
+
+type CollectionName = keyof typeof CONTENT_ROOTS;
 
 export type Creator = {
   slug: string;
@@ -34,8 +39,8 @@ export type Event = {
   };
 };
 
-function getFilePaths(dir: string, extension: string): string[] {
-  const fullPath = path.join(PROJECT_ROOT, dir);
+function getFilePaths(collection: CollectionName, extension: string): string[] {
+  const fullPath = CONTENT_ROOTS[collection];
   if (!fs.existsSync(fullPath)) {
     return [];
   }
@@ -116,7 +121,7 @@ export const reader = {
         return creators;
       },
       read: async (slug: string): Promise<Creator | null> => {
-        const filePath = path.join(PROJECT_ROOT, 'creators', `${slug}.md`);
+        const filePath = path.join(CONTENT_ROOTS.creators, `${slug}.md`);
         if (!fs.existsSync(filePath)) {
           return null;
         }
@@ -132,7 +137,7 @@ export const reader = {
         return events;
       },
       read: async (slug: string): Promise<Event | null> => {
-        const filePath = path.join(PROJECT_ROOT, 'events', `${slug}.md`);
+        const filePath = path.join(CONTENT_ROOTS.events, `${slug}.md`);
         if (!fs.existsSync(filePath)) {
           return null;
         }
