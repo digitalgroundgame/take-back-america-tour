@@ -25,7 +25,8 @@ ENV NEXT_PUBLIC_SITE_URL=$NEXT_PUBLIC_SITE_URL
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 
-RUN pnpm build
+RUN pnpm build > /tmp/next-build.log 2>&1 \
+  || { cat /tmp/next-build.log; exit 1; }
 
 FROM node:24-alpine AS runner
 
