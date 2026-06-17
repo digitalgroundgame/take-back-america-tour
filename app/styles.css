@@ -16,3 +16,65 @@
     @apply min-h-screen bg-site-black text-main-gray;
   }
 }
+
+@layer utilities {
+  .bg-main-gray {
+    background-color: var(--color-main-gray);
+  }
+
+  .bg-main-red {
+    background-color: var(--color-main-red);
+  }
+
+  .bg-site-black {
+    background-color: var(--color-site-black);
+  }
+
+  .border-main-gray {
+    border-color: var(--color-main-gray);
+  }
+
+  .border-main-red {
+    border-color: var(--color-main-red);
+  }
+
+  .text-accent-red {
+    color: var(--color-accent-red);
+  }
+
+  .text-main-gray {
+    color: var(--color-main-gray);
+  }
+
+  .text-main-red {
+    color: var(--color-main-red);
+  }
+
+  .text-site-black {
+    color: var(--color-site-black);
+  }
+
+  .hover\:bg-main-red:hover {
+    background-color: var(--color-main-red);
+  }
+
+  .hover\:border-main-red:hover {
+    border-color: var(--color-main-red);
+  }
+
+  .hover\:text-main-red:hover {
+    color: var(--color-main-red);
+  }
+
+  .focus-visible\:bg-main-red:focus-visible {
+    background-color: var(--color-main-red);
+  }
+
+  .focus-visible\:border-main-red:focus-visible {
+    border-color: var(--color-main-red);
+  }
+
+  .focus-visible\:text-main-red:focus-visible {
+    color: var(--color-main-red);
+  }
+}

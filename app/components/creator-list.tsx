@@ -62,7 +62,7 @@ export function CreatorList({ creators }: CreatorListProps) {
                  entry[key] ? (
                    <li key={key}>
                      <a
-                       className="font-(family-name:--font-bebas-neue) text-[1.35rem] leading-none text-main-gray no-underline hover:text-accent-red focus-visible:text-accent-red"
+                       className="font-(family-name:--font-bebas-neue) text-[1.35rem] leading-none text-main-gray no-underline hover:text-main-red focus-visible:text-main-red"
                        href={entry[key]}
                        rel="noopener noreferrer"
                        target="_blank"

@@ -37,8 +37,8 @@ export function SiteHeader() {
             item.type === "link" ? (
               <Link
                 aria-current={pathname === item.href ? "page" : undefined}
-                className={`font-(family-name:--font-bebas-neue) text-[clamp(1.35rem,1.9vw,1.95rem)] leading-none font-extrabold no-underline hover:text-accent-red focus-visible:text-accent-red ${
-                  pathname === item.href ? "text-accent-red" : "text-main-gray"
+                className={`font-(family-name:--font-bebas-neue) text-[clamp(1.35rem,1.9vw,1.95rem)] leading-none font-extrabold no-underline hover:text-main-red focus-visible:text-main-red ${
+                  pathname === item.href ? "text-main-red" : "text-main-gray"
                 }`}
                 key={item.label}
                 href={item.href}
@@ -75,7 +75,7 @@ export function SiteHeader() {
         <div className="flex items-center gap-1.5" aria-label="Social media">
           {socialItems.map(({ label, icon: Icon }) => (
             <button
-              className="inline-flex size-8 items-center justify-center border-0 bg-site-black p-0 text-main-gray hover:text-accent-red focus-visible:text-accent-red"
+              className="inline-flex size-8 items-center justify-center border-0 bg-site-black p-0 text-main-gray hover:text-main-red focus-visible:text-main-red"
               key={label}
               type="button"
               aria-label={label}
@@ -85,13 +85,13 @@ export function SiteHeader() {
           ))}
         </div>
         <a
-          className="inline-flex min-h-10 items-center justify-center border border-accent-red bg-accent-red px-3 pt-2 pb-1.5 font-(family-name:--font-bebas-neue) text-[clamp(1.15rem,1.7vw,1.55rem)] leading-none font-extrabold text-main-gray no-underline hover:border-main-red hover:bg-main-red hover:text-main-gray focus-visible:border-main-red focus-visible:bg-main-red focus-visible:text-main-gray"
+          className="inline-flex min-h-10 items-center justify-center border border-main-red bg-main-red px-3 pt-2 pb-1.5 font-(family-name:--font-bebas-neue) text-[clamp(1.15rem,1.7vw,1.55rem)] leading-none font-extrabold text-main-gray no-underline hover:border-main-red hover:bg-main-red hover:text-main-gray focus-visible:border-main-red focus-visible:bg-main-red focus-visible:text-main-gray"
           href={DONATE_URL}
         >
           Donate
         </a>
         <a
-          className="inline-flex min-h-10 items-center justify-center border border-main-gray px-3 pt-2 pb-1.5 font-(family-name:--font-bebas-neue) text-[clamp(1.15rem,1.7vw,1.55rem)] leading-none font-extrabold text-main-gray no-underline hover:text-accent-red focus-visible:text-accent-red"
+          className="inline-flex min-h-10 items-center justify-center border border-main-gray px-3 pt-2 pb-1.5 font-(family-name:--font-bebas-neue) text-[clamp(1.15rem,1.7vw,1.55rem)] leading-none font-extrabold text-main-gray no-underline hover:text-main-red focus-visible:text-main-red"
           href="mailto:takebackamericatour@gmail.com"
         >
           Contact
