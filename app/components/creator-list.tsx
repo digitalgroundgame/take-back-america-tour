@@ -59,7 +59,9 @@ export function CreatorList({ creators }: CreatorListProps) {
                {creatorLinks.map(([key, label]) =>
                  entry[key] ? (
                    <li key={key}>
-                     <a href={entry[key]}>{label}</a>
+                     <a href={entry[key]} rel="noopener noreferrer" target="_blank">
+                       {label}
+                     </a>
                    </li>
                  ) : null
                )}

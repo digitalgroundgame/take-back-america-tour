@@ -20,6 +20,10 @@ export const metadata: Metadata = {
   },
   description:
     'Support the creators and on-the-ground work bringing the Take Back America Tour to communities across the country.',
+  icons: {
+    icon: '/favicon.png',
+    apple: '/favicon.png',
+  },
   openGraph: {
     title: 'Take Back America Tour',
     description:
