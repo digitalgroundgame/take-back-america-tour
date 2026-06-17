@@ -1,26 +1,26 @@
-'use client';
+"use client";
 
-import Image from 'next/image';
-import Link from 'next/link';
-import { usePathname } from 'next/navigation';
-import { FaInstagram, FaThreads, FaXTwitter } from 'react-icons/fa6';
-import { DONATE_URL } from '../links';
+import Image from "next/image";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { FaInstagram, FaThreads, FaXTwitter } from "react-icons/fa6";
+import { DONATE_URL } from "../links";
 
 type NavItem =
-  | { href: string; label: string; type: 'link' }
-  | { label: string; type: 'placeholder' };
+  | { href: string; label: string; type: "link" }
+  | { label: string; type: "placeholder" };
 
 const navItems: NavItem[] = [
-  { href: '/creators', label: 'CREATORS', type: 'link' },
-  { href: '/events', label: 'EVENTS', type: 'link' },
-  { href: '/volunteer', label: 'VOLUNTEER', type: 'link' },
-  { href: '/merch', label: 'MERCH', type: 'link' },
+  { href: "/creators", label: "CREATORS", type: "link" },
+  { href: "/events", label: "EVENTS", type: "link" },
+  { href: "/volunteer", label: "VOLUNTEER", type: "link" },
+  { href: "/merch", label: "MERCH", type: "link" },
 ];
 
 const socialItems = [
-  { label: 'X', icon: FaXTwitter },
-  { label: 'Threads', icon: FaThreads },
-  { label: 'Instagram', icon: FaInstagram },
+  { label: "X", icon: FaXTwitter },
+  { label: "Threads", icon: FaThreads },
+  { label: "Instagram", icon: FaInstagram },
 ];
 
 export function SiteHeader() {
@@ -33,12 +33,12 @@ export function SiteHeader() {
           className="flex flex-wrap items-center justify-start gap-[clamp(0.8rem,2vw,1.5rem)] max-[520px]:gap-y-3 max-[520px]:gap-x-4 max-[980px]:justify-center"
           aria-label="Primary navigation"
         >
-          {navItems.map(item =>
-            item.type === 'link' ? (
+          {navItems.map((item) =>
+            item.type === "link" ? (
               <Link
-                aria-current={pathname === item.href ? 'page' : undefined}
-                className={`font-(family-name:--font-bebas-neue) text-[clamp(1.15rem,1.7vw,1.55rem)] leading-none font-extrabold no-underline hover:text-accent-red focus-visible:text-accent-red ${
-                  pathname === item.href ? 'text-accent-red' : 'text-main-gray'
+                aria-current={pathname === item.href ? "page" : undefined}
+                className={`font-(family-name:--font-bebas-neue) text-[clamp(1.35rem,1.9vw,1.95rem)] leading-none font-extrabold no-underline hover:text-accent-red focus-visible:text-accent-red ${
+                  pathname === item.href ? "text-accent-red" : "text-main-gray"
                 }`}
                 key={item.label}
                 href={item.href}
@@ -47,13 +47,13 @@ export function SiteHeader() {
               </Link>
             ) : (
               <span
-                className="font-(family-name:--font-bebas-neue) text-[clamp(1.15rem,1.7vw,1.55rem)] leading-none font-extrabold text-main-gray/70"
+                className="font-(family-name:--font-bebas-neue) text-[clamp(1.15rem,1.7vw,1.55rem)] leading-none font-extrabold text-main-gray"
                 aria-disabled="true"
                 key={item.label}
               >
                 {item.label}
               </span>
-            )
+            ),
           )}
         </nav>
       </div>
@@ -75,7 +75,7 @@ export function SiteHeader() {
         <div className="flex items-center gap-1.5" aria-label="Social media">
           {socialItems.map(({ label, icon: Icon }) => (
             <button
-              className="inline-flex size-8 items-center justify-center border-0 bg-transparent p-0 text-main-gray hover:text-accent-red focus-visible:text-accent-red"
+              className="inline-flex size-8 items-center justify-center border-0 bg-site-black p-0 text-main-gray hover:text-accent-red focus-visible:text-accent-red"
               key={label}
               type="button"
               aria-label={label}
@@ -85,13 +85,13 @@ export function SiteHeader() {
           ))}
         </div>
         <a
-          className="inline-flex min-h-10 items-center justify-center border border-accent-red bg-accent-red px-3 pt-2 pb-1.5 font-(family-name:--font-bebas-neue) text-[clamp(1.15rem,1.7vw,1.55rem)] leading-none font-extrabold text-white no-underline hover:border-main-red hover:bg-main-red hover:text-white focus-visible:border-main-red focus-visible:bg-main-red focus-visible:text-white"
+          className="inline-flex min-h-10 items-center justify-center border border-accent-red bg-accent-red px-3 pt-2 pb-1.5 font-(family-name:--font-bebas-neue) text-[clamp(1.15rem,1.7vw,1.55rem)] leading-none font-extrabold text-main-gray no-underline hover:border-main-red hover:bg-main-red hover:text-main-gray focus-visible:border-main-red focus-visible:bg-main-red focus-visible:text-main-gray"
           href={DONATE_URL}
         >
           Donate
         </a>
         <a
-          className="inline-flex min-h-10 items-center justify-center border border-main-gray/55 px-3 pt-2 pb-1.5 font-(family-name:--font-bebas-neue) text-[clamp(1.15rem,1.7vw,1.55rem)] leading-none font-extrabold text-main-gray no-underline hover:text-accent-red focus-visible:text-accent-red"
+          className="inline-flex min-h-10 items-center justify-center border border-main-gray px-3 pt-2 pb-1.5 font-(family-name:--font-bebas-neue) text-[clamp(1.15rem,1.7vw,1.55rem)] leading-none font-extrabold text-main-gray no-underline hover:text-accent-red focus-visible:text-accent-red"
           href="mailto:takebackamericatour@gmail.com"
         >
           Contact

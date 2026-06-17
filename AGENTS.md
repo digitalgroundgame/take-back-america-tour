@@ -47,6 +47,7 @@ The project uses GitHub backend against `digitalgroundgame/take-back-america-tou
 - Keep content schema changes in `public/admin/config.yml`.
 - Content files use frontmatter format; parse with `gray-matter` when reading.
 - Avoid broad refactors; keep changes scoped to the request.
+- Only use the theme colors defined in css (no transparency), unless authorized. 
 
 ## Testing
 
