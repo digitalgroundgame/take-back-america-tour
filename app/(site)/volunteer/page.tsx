@@ -6,8 +6,13 @@ export const metadata: Metadata = {
 
 export default function VolunteerPage() {
   return (
-    <section className="events-page" aria-labelledby="volunteer-heading">
-      <h1 id="volunteer-heading">Volunteer</h1>
+    <section className="grid gap-[clamp(2rem,5vw,3rem)]" aria-labelledby="volunteer-heading">
+      <h1
+        className="mt-[-1.25rem] mb-0 font-(family-name:--font-bebas-neue) text-[clamp(4rem,14vw,8rem)] leading-[0.95] font-normal text-main-gray"
+        id="volunteer-heading"
+      >
+        Volunteer
+      </h1>
     </section>
   );
 }

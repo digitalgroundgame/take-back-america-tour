@@ -27,29 +27,43 @@ export function SiteHeader() {
   const pathname = usePathname();
 
   return (
-    <header className="site-header">
-      <div className="site-header__left">
-        <nav className="site-header__nav" aria-label="Primary navigation">
+    <header className="mx-auto grid min-h-34 w-full max-w-[calc(92.5rem+(2*clamp(1rem,4vw,3rem)))] grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-8 bg-site-black px-[clamp(1rem,4vw,3rem)] py-[0.35rem] max-[980px]:min-h-auto max-[980px]:grid-cols-1 max-[980px]:justify-items-center max-[980px]:gap-[0.9rem] max-[980px]:pt-4 max-[980px]:pb-[1.15rem]">
+      <div className="flex min-w-0 items-center justify-start gap-[clamp(0.8rem,2vw,1.5rem)] max-[520px]:flex-col max-[520px]:gap-[0.65rem] max-[980px]:flex-wrap max-[980px]:justify-center">
+        <nav
+          className="flex flex-wrap items-center justify-start gap-[clamp(0.8rem,2vw,1.5rem)] max-[520px]:gap-y-3 max-[520px]:gap-x-4 max-[980px]:justify-center"
+          aria-label="Primary navigation"
+        >
           {navItems.map(item =>
             item.type === 'link' ? (
               <Link
                 aria-current={pathname === item.href ? 'page' : undefined}
-                className={pathname === item.href ? 'site-header__nav-link--active' : undefined}
+                className={`font-(family-name:--font-bebas-neue) text-[clamp(1.15rem,1.7vw,1.55rem)] leading-none font-extrabold no-underline hover:text-accent-red focus-visible:text-accent-red ${
+                  pathname === item.href ? 'text-accent-red' : 'text-main-gray'
+                }`}
                 key={item.label}
                 href={item.href}
               >
                 {item.label}
               </Link>
             ) : (
-              <span aria-disabled="true" key={item.label}>
+              <span
+                className="font-(family-name:--font-bebas-neue) text-[clamp(1.15rem,1.7vw,1.55rem)] leading-none font-extrabold text-main-gray/70"
+                aria-disabled="true"
+                key={item.label}
+              >
                 {item.label}
               </span>
             )
           )}
         </nav>
       </div>
-      <Link className="site-header__brand" href="/" aria-label="Take Back America Tour home">
+      <Link
+        className="inline-flex flex-none items-center justify-self-center max-[980px]:order-[-1]"
+        href="/"
+        aria-label="Take Back America Tour home"
+      >
         <Image
+          className="block h-auto w-[clamp(7.75rem,15vw,10.5rem)]"
           src="/logo.png"
           alt="Take Back America Tour"
           width={315}
@@ -57,18 +71,29 @@ export function SiteHeader() {
           priority
         />
       </Link>
-      <div className="site-header__actions">
-        <div className="site-header__social" aria-label="Social media">
+      <div className="flex min-w-0 items-center justify-end gap-[clamp(0.8rem,2vw,1.5rem)] max-[520px]:flex-wrap max-[980px]:justify-center">
+        <div className="flex items-center gap-1.5" aria-label="Social media">
           {socialItems.map(({ label, icon: Icon }) => (
-            <button className="site-header__icon-button" key={label} type="button" aria-label={label}>
+            <button
+              className="inline-flex size-8 items-center justify-center border-0 bg-transparent p-0 text-main-gray hover:text-accent-red focus-visible:text-accent-red"
+              key={label}
+              type="button"
+              aria-label={label}
+            >
               <Icon aria-hidden="true" size={20} />
             </button>
           ))}
         </div>
-        <a className="site-header__action site-header__action--donate" href={DONATE_URL}>
+        <a
+          className="inline-flex min-h-10 items-center justify-center border border-accent-red bg-accent-red px-3 pt-2 pb-1.5 font-(family-name:--font-bebas-neue) text-[clamp(1.15rem,1.7vw,1.55rem)] leading-none font-extrabold text-white no-underline hover:border-main-red hover:bg-main-red hover:text-white focus-visible:border-main-red focus-visible:bg-main-red focus-visible:text-white"
+          href={DONATE_URL}
+        >
           Donate
         </a>
-        <a className="site-header__action" href="mailto:takebackamericatour@gmail.com">
+        <a
+          className="inline-flex min-h-10 items-center justify-center border border-main-gray/55 px-3 pt-2 pb-1.5 font-(family-name:--font-bebas-neue) text-[clamp(1.15rem,1.7vw,1.55rem)] leading-none font-extrabold text-main-gray no-underline hover:text-accent-red focus-visible:text-accent-red"
+          href="mailto:takebackamericatour@gmail.com"
+        >
           Contact
         </a>
       </div>

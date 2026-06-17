@@ -28,36 +28,47 @@ function formatDate(date: string) {
 
 export function EventList({ events }: EventListProps) {
   if (!events.length) {
-    return <p className="event-list__empty">No events have been announced yet.</p>;
+    return <p className="m-0">No events have been announced yet.</p>;
   }
 
   return (
-    <div className="event-list">
+    <div className="grid gap-6 min-[600px]:grid-cols-2">
       {events.map(({ slug, entry }) => (
-        <article className="event-card" key={slug}>
+        <article
+          className="grid gap-5 rounded-lg bg-main-gray p-[clamp(1rem,3vw,1.5rem)] text-site-black"
+          key={slug}
+        >
           {entry.image ? (
             <Image
-              className="event-card__image"
+              className="block aspect-video w-full rounded-md object-cover"
               src={entry.image}
               alt=""
               width={720}
               height={405}
             />
           ) : null}
-          <div className="event-card__content">
-            <h2>{entry.location}</h2>
-            <dl className="event-card__details">
-              <div>
-                <dt>Date</dt>
-                <dd>{formatDate(entry.date)}</dd>
+          <div className="grid gap-4">
+            <h2 className="m-0 font-(family-name:--font-bebas-neue) text-[clamp(2.5rem,7vw,4rem)] leading-[0.95] font-normal text-site-black">
+              {entry.location}
+            </h2>
+            <dl className="m-0 grid gap-4">
+              <div className="grid gap-[0.15rem]">
+                <dt className="font-(family-name:--font-bebas-neue) text-[1.35rem] leading-none text-accent-red">
+                  Date
+                </dt>
+                <dd className="m-0 text-site-black">{formatDate(entry.date)}</dd>
               </div>
-              <div>
-                <dt>Time</dt>
-                <dd>{entry.time}</dd>
+              <div className="grid gap-[0.15rem]">
+                <dt className="font-(family-name:--font-bebas-neue) text-[1.35rem] leading-none text-accent-red">
+                  Time
+                </dt>
+                <dd className="m-0 text-site-black">{entry.time}</dd>
               </div>
-              <div>
-                <dt>Address</dt>
-                <dd>{entry.address}</dd>
+              <div className="grid gap-[0.15rem]">
+                <dt className="font-(family-name:--font-bebas-neue) text-[1.35rem] leading-none text-accent-red">
+                  Address
+                </dt>
+                <dd className="m-0 text-site-black">{entry.address}</dd>
               </div>
             </dl>
           </div>

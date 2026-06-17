@@ -14,8 +14,13 @@ export default async function CreatorsPage() {
   creators.sort((a, b) => a.entry.name.localeCompare(b.entry.name));
 
   return (
-    <section className="creators-page" aria-labelledby="creators-heading">
-      <h1 id="creators-heading">Creators</h1>
+    <section className="grid gap-[clamp(2rem,5vw,3rem)]" aria-labelledby="creators-heading">
+      <h1
+        className="mt-[-1.25rem] mb-0 font-(family-name:--font-bebas-neue) text-[clamp(4rem,14vw,8rem)] leading-[0.95] font-normal text-main-gray"
+        id="creators-heading"
+      >
+        Creators
+      </h1>
       <CreatorList creators={creators} />
     </section>
   );
