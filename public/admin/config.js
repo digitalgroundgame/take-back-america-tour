@@ -4,9 +4,6 @@ const productionHosts = [
   "tba-beta.digitalgroundgame.org",
 ];
 const isProduction = productionHosts.includes(window.location.hostname);
-const localProxyHost =
-  window.location.hostname === "::1" ? "[::1]" : window.location.hostname;
-const localProxyUrl = `${window.location.protocol}//${localProxyHost}:8081/api/v1`;
 
 const backend = isProduction
   ? {
@@ -16,10 +13,17 @@ const backend = isProduction
       base_url: window.location.origin,
       auth_endpoint: "api/cms/auth",
     }
-  : {
-      name: "proxy",
-      proxy_url: localProxyUrl,
-    };
+  : getLocalBackend();
+
+function getLocalBackend() {
+  const localProxyHost =
+    window.location.hostname === "::1" ? "[::1]" : window.location.hostname;
+
+  return {
+    name: "proxy",
+    proxy_url: `${window.location.protocol}//${localProxyHost}:8081/api/v1`,
+  };
+}
 
 const collections = [
   {
@@ -72,6 +76,7 @@ const collections = [
 window.CMS.init({
   config: {
     backend,
+    local_backend: !isProduction,
     media_folder: "public/uploads",
     public_folder: "/uploads",
     collections,
