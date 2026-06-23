@@ -1,5 +1,5 @@
 ---
-photo: /creators/brian-shapiro.jpg
+photo: /creators/brian-shapiro.webp
 name: Brian Shapiro
 instagram: https://instagram.com/therealbrianshapiro
 x: https://x.com/TheBrianShapiro
