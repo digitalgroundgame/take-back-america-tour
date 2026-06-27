@@ -36,6 +36,7 @@ const collections = [
     format: "frontmatter",
     fields: [
       { label: "Name", name: "name", widget: "string" },
+      { label: "Founder", name: "founder", widget: "boolean", default: false, required: false },
       {
         label: "Photo",
         name: "photo",

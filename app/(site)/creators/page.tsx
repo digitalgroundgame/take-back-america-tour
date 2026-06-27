@@ -11,7 +11,13 @@ export default async function CreatorsPage() {
     (c) => c.entry.visible !== false,
   );
 
-  creators.sort((a, b) => a.entry.name.localeCompare(b.entry.name));
+  creators.sort((a, b) => {
+    if (a.entry.founder !== b.entry.founder) {
+      return a.entry.founder ? -1 : 1;
+    }
+
+    return a.entry.name.localeCompare(b.entry.name);
+  });
 
   return (
     <section

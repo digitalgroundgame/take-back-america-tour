@@ -5,6 +5,7 @@ type Creator = {
   entry: {
     photo: string | null;
     name: string;
+    founder: boolean;
     biography: string | null;
     visible: boolean;
     instagram: string | null;
@@ -56,6 +57,11 @@ export function CreatorList({ creators }: CreatorListProps) {
            <div className="flex flex-1 flex-col gap-3">
              <h2 className="m-0 font-(family-name:--font-bebas-neue) text-[clamp(2.5rem,7vw,4rem)] leading-[0.95] font-normal text-main-gray">
                {entry.name}
+               {entry.founder && (
+                 <span className="block font-sans text-[0.35em] leading-none font-light text-main-red">
+                   TBA Founder
+                 </span>
+               )}
              </h2>
              <ul className="m-0 flex list-none flex-wrap gap-y-2 gap-x-4 p-0" aria-label={`${entry.name} links`}>
                {creatorLinks.map(([key, label]) =>

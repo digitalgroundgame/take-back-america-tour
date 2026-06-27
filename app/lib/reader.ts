@@ -15,6 +15,7 @@ export type Creator = {
   entry: {
     photo: string | null;
     name: string;
+    founder: boolean;
     biography: string | null;
     visible: boolean;
     instagram: string | null;
@@ -61,6 +62,7 @@ function parseCreatorFile(filePath: string): Creator | null {
       entry: {
         photo: data.photo || null,
         name: data.name || '',
+        founder: data.founder === true,
         biography: data.biography || null,
         visible: data.visible !== false, // Default to true
         instagram: data.instagram || null,

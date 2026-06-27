@@ -1,6 +1,7 @@
 ---
 photo: /creators/kyla-turner.webp
 name: Kyla
+founder: true
 instagram: https://www.instagram.com/notsoerudite_
 x: https://x.com/notsoErudite
 tiktok: https://www.tiktok.com/@notsoerudite
