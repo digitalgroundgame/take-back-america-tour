@@ -58,7 +58,7 @@ export function CreatorList({ creators }: CreatorListProps) {
              <h2 className="m-0 font-(family-name:--font-bebas-neue) text-[clamp(2.5rem,7vw,4rem)] leading-[0.95] font-normal text-main-gray">
                {entry.name}
                {entry.founder && (
-                 <span className="block font-sans text-[0.35em] leading-none font-light text-main-red">
+                 <span className="block text-[0.7em] leading-none text-main-red">
                    TBA Founder
                  </span>
                )}
