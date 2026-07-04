@@ -69,6 +69,7 @@ const collections = [
       { label: "Address", name: "address", widget: "text" },
       { label: "Date", name: "date", widget: "datetime" },
       { label: "Time", name: "time", widget: "string" },
+      { label: "Description", name: "description", widget: "markdown", required: false },
       { label: "Image", name: "image", widget: "image", required: false },
     ],
   },

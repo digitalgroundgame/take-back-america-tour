@@ -36,6 +36,7 @@ export type Event = {
     address: string;
     date: string;
     time: string;
+    description: string | null;
     image: string | null;
   };
 };
@@ -103,6 +104,7 @@ function parseEventFile(filePath: string): Event | null {
         address: data.address || '',
         date: dateStr,
         time: data.time || '',
+        description: data.description || null,
         image: data.image || null,
       },
     };
