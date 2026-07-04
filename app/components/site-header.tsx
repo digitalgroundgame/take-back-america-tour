@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { FaInstagram, FaThreads, FaXTwitter } from "react-icons/fa6";
+import { FaInstagram, FaTiktok, FaXTwitter } from "react-icons/fa6";
 import { DONATE_URL } from "../links";
 
 type NavItem =
@@ -18,9 +18,17 @@ const navItems: NavItem[] = [
 ];
 
 const socialItems = [
-  { label: "X", icon: FaXTwitter },
-  { label: "Threads", icon: FaThreads },
-  { label: "Instagram", icon: FaInstagram },
+  { href: "https://x.com/takebacktour", label: "X", icon: FaXTwitter },
+  {
+    href: "https://www.tiktok.com/@takebackamericatour",
+    label: "TikTok",
+    icon: FaTiktok,
+  },
+  {
+    href: "https://www.instagram.com/takebackamericatour",
+    label: "Instagram",
+    icon: FaInstagram,
+  },
 ];
 
 export function SiteHeader() {
@@ -73,15 +81,17 @@ export function SiteHeader() {
       </Link>
       <div className="flex min-w-0 items-center justify-end gap-[clamp(0.8rem,2vw,1.5rem)] max-[520px]:flex-wrap max-[980px]:justify-center">
         <div className="flex items-center gap-1.5" aria-label="Social media">
-          {socialItems.map(({ label, icon: Icon }) => (
-            <button
-              className="inline-flex size-8 items-center justify-center border-0 bg-site-black p-0 text-main-gray hover:text-main-red focus-visible:text-main-red"
+          {socialItems.map(({ href, label, icon: Icon }) => (
+            <a
+              className="inline-flex size-8 items-center justify-center border-0 bg-site-black p-0 text-main-gray no-underline hover:text-main-red focus-visible:text-main-red"
               key={label}
-              type="button"
+              href={href}
               aria-label={label}
+              target="_blank"
+              rel="noreferrer"
             >
               <Icon aria-hidden="true" size={20} />
-            </button>
+            </a>
           ))}
         </div>
         <a
