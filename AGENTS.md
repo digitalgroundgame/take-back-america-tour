@@ -49,6 +49,12 @@ The project uses GitHub backend against `digitalgroundgame/take-back-america-tou
 - Avoid broad refactors; keep changes scoped to the request.
 - Only use the theme colors defined in css (no transparency), unless authorized. 
 
+## Adding content
+
+# New creator entry
+
+Convert the profile image to a webp. If social links are not supplied, search the internet for confirmed social links for the creator. Correct spelling and grammar in the biography.
+
 ## Testing
 
 Don't  start your own dev server, check for existing running server instance and skip if one isn't running.
