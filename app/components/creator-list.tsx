@@ -9,6 +9,8 @@ type Creator = {
     biography: string | null;
     visible: boolean;
     instagram: string | null;
+    bluesky: string | null;
+    facebook: string | null;
     x: string | null;
     tiktok: string | null;
     youtube: string | null;
@@ -25,6 +27,8 @@ type CreatorListProps = {
 
 const creatorLinks = [
   ['instagram', 'Instagram'],
+  ['bluesky', 'Bluesky'],
+  ['facebook', 'Facebook'],
   ['x', 'X'],
   ['tiktok', 'TikTok'],
   ['youtube', 'YouTube'],

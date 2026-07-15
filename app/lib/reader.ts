@@ -19,6 +19,8 @@ export type Creator = {
     biography: string | null;
     visible: boolean;
     instagram: string | null;
+    bluesky: string | null;
+    facebook: string | null;
     x: string | null;
     tiktok: string | null;
     youtube: string | null;
@@ -67,6 +69,8 @@ function parseCreatorFile(filePath: string): Creator | null {
         biography: data.biography || null,
         visible: data.visible !== false, // Default to true
         instagram: data.instagram || null,
+        bluesky: data.bluesky || null,
+        facebook: data.facebook || null,
         x: data.x || null,
         tiktok: data.tiktok || null,
         youtube: data.youtube || null,

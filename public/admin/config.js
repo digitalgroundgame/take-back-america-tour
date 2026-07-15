@@ -45,6 +45,8 @@ const collections = [
         media_library: { config: { multiple: false } },
       },
       { label: "Instagram", name: "instagram", widget: "string", required: false },
+      { label: "Bluesky", name: "bluesky", widget: "string", required: false },
+      { label: "Facebook", name: "facebook", widget: "string", required: false },
       { label: "X", name: "x", widget: "string", required: false },
       { label: "TikTok", name: "tiktok", widget: "string", required: false },
       { label: "YouTube", name: "youtube", widget: "string", required: false },
