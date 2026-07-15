@@ -2,10 +2,10 @@
 photo: /creators/oliver-niehaus.webp
 name: Oliver Niehaus
 founder: false
-instagram:
+instagram: https://www.instagram.com/olivermniehaus/
 x:
-tiktok:
-youtube:
+tiktok: https://www.tiktok.com/@oliver.niehaus
+youtube: https://www.youtube.com/@oliverniehaus
 discord:
 twitch:
 threads:
