@@ -69,14 +69,20 @@ Only GitHub users with write access to the repository should use the admin UI.
 
 ## Docker Deployment
 
-Build and run with Compose:
+Build and run the production image:
 
 ```sh
-docker compose up --build -d
+docker build --tag take-back-america-tour .
+docker run --rm --publish 4000:4000 \
+  --env-file .env.local \
+  take-back-america-tour
 ```
 
-The app listens on port `4000` in the container. Set `PORT` in `.env` to change
-the host port used by Compose.
+The image exposes port `4000`, listens on all interfaces, and includes a health
+check at `/api/health`.
+
+The Coolify production application uses the Dockerfile build pack with
+`/Dockerfile`, port `4000`, and the `/api/health` health check.
 
 Set `DECAP_CMS_GITHUB_CLIENT_ID` and `DECAP_CMS_GITHUB_CLIENT_SECRET` in the
 runtime environment. The admin UI uses GitHub OAuth on configured production

@@ -48,4 +48,7 @@ USER nextjs
 
 EXPOSE 4000
 
+HEALTHCHECK --interval=5s --timeout=5s --start-period=60s --retries=10 \
+  CMD ["node", "-e", "require('node:http').get('http://127.0.0.1:4000/api/health', (res) => process.exit(res.statusCode === 200 ? 0 : 1)).on('error', () => process.exit(1))"]
+
 CMD ["node", "server.js"]
